@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101827" />
+    <link rel="icon" type="image/png" href="assets/images/ai-ethics-logo.png" />
+    <title>Page not found · AI Ethics Academy</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <main id="main-content" class="container" style="padding-block: 15vh">
+      <span class="eyebrow">404</span>
+      <h1>Page not found</h1>
+      <p>The page may have moved or the address may be incomplete.</p>
+      <a class="button" href="index.html">Return home</a>
+      <button
+        class="icon-button"
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle color theme"
+        title="Toggle color theme"
+      >
+        ☼
+      </button>
+      <div style="margin-top: 24px">
+        <label for="lang">Language</label>
+        <select id="lang" class="language-select">
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+          <option value="eg">مصري</option>
+        </select>
+      </div>
+    </main>
+    <script src="js/translations.js"></script>
+    <script>
+      var themeText = {
+        en: "Toggle color theme",
+        ar: "تبديل السمة اللونية",
+        eg: "غيّر ألوان الموقع",
+      };
+      document.getElementById("lang").addEventListener("change", function () {
+        var d = {
+          en: [
+            "Page not found",
+            "The page may have moved or the address may be incomplete.",
+            "Return home",
+            "ltr",
+            "en",
+          ],
+          ar: [
+            "الصفحة غير موجودة",
+            "ربما انتقلت الصفحة أو أن العنوان غير مكتمل.",
+            "العودة للرئيسية",
+            "rtl",
+            "ar",
+          ],
+          eg: [
+            "الصفحة مش موجودة",
+            "ممكن الصفحة اتنقلت أو العنوان مش كامل.",
+            "ارجع للرئيسية",
+            "rtl",
+            "ar-EG",
+          ],
+        }[this.value];
+        document.documentElement.lang = d[4];
+        document.documentElement.dir = d[3];
+        document.querySelector("h1").textContent = d[0];
+        document.querySelector("p").textContent = d[1];
+        document.querySelector(".button").textContent = d[2];
+        document.querySelector("label").textContent =
+          this.value === "en" ? "Language" : "اللغة";
+        document.getElementById("theme-toggle").title = themeText[this.value];
+        document
+          .getElementById("theme-toggle")
+          .setAttribute("aria-label", themeText[this.value]);
+      });
+      document
+        .getElementById("theme-toggle")
+        .addEventListener("click", function () {
+          var next =
+            document.documentElement.dataset.theme === "light"
+              ? "dark"
+              : "light";
+          document.documentElement.dataset.theme = next;
+          this.textContent = next === "light" ? "☾" : "☼";
+        });
+    </script>
+  </body>
+</html>
